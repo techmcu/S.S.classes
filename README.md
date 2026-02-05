@@ -1,4 +1,4 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Student/coaching portal (S.S. Classes) – Next.js, role-based auth (student, teacher, semi-admin, super admin), real CRUD for students/teachers/semi-admins when connected to Supabase.
 
 ## Getting Started
 
@@ -29,8 +29,55 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Database (Supabase) – optional
+
+Without a database, the app runs in demo mode (localStorage + in-memory users). To enable real add/remove for students, teachers, and semi-admins:
+
+1. Create a project at [Supabase](https://supabase.com).
+2. In Supabase **SQL Editor**, run `supabase/schema.sql`, then `scripts/seed-super-admin.sql` (creates admin/admin123).
+3. Copy `.env.local.example` to `.env.local` and set:
+   - `NEXT_PUBLIC_SUPABASE_URL` = your project URL
+   - `SUPABASE_SERVICE_ROLE_KEY` = Service role key (Project Settings > API)
+   - `JWT_SECRET` = any long random string (e.g. `openssl rand -base64 32`)
+
+## Push to GitHub
+
+1. **GitHub par naya repo banao**
+   - [github.com/new](https://github.com/new) kholo
+   - Repository name daalo (e.g. `ss-classes` ya `coaching-portal`)
+   - Public choose karo, "Add a README" **mat** select karo (project me already hai)
+   - **Create repository** click karo
+
+2. **Project folder me terminal kholo** (e.g. `D:\cur\naman\web`)
+
+3. **Pehli baar Git setup (agar abhi tak nahi kiya):**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit - S.S. Classes portal"
+   ```
+
+4. **GitHub repo se connect karo** (apna repo URL use karo):
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+   ```
+
+5. **Push karo:**
+   ```bash
+   git branch -M main
+   git push -u origin main
+   ```
+   - Agar GitHub pe login nahi hai to browser me login / signup poochega
+   - 2FA on hai to password ki jagah **Personal Access Token** use karo
+
+**Note:** `.env.local` aur `CREDENTIALS.md` automatically ignore hote hain – GitHub par nahi jayenge.
+
+## Deploy on Netlify
+
+1. Connect the repo; build command: `npm run build`, publish directory: `.next` (or use Netlify’s Next.js preset).
+2. In Site settings > Environment variables, add `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and `JWT_SECRET`.
+3. Redeploy. Login and CRUD will use the database.
+
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new). Set the same env vars in the Vercel project for database support.
